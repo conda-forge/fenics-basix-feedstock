@@ -2,6 +2,11 @@
 set -ex
 cd python
 
+# conda-forge's libc++ provides std::to_chars even on older macOS targets.
+if [[ "$target_platform" == osx-* ]]; then
+  export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
+fi
+
 # cross-compiled linux produces wrong wheel tags
 # causing pip check to fail
 if [[ "${target_platform}" == "linux-aarch64" ]]; then
