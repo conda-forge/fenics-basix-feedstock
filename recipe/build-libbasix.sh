@@ -1,6 +1,11 @@
 #!/bin/bash
 cd cpp
 
+# conda-forge's libc++ provides std::to_chars even on older macOS targets.
+if [[ "$target_platform" == osx-* ]]; then
+  export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
+fi
+
 export CMAKE_BUILD_PARALLEL_LEVEL=${CPU_COUNT}
 
 # explicitly link cblas, since FindBLAS doesn't cover it,
